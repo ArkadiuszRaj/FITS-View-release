@@ -51,22 +51,39 @@ stops 15 s after its last window is closed.
 The manual, with pictures, is in the application in the language of the page: the **Help**
 tab, F1, or docs/manual.md (po polsku).
 
-The window has the same zones as the other viewers of the family:
+The window has the same zones as the other programs of the family (the interface manifest of
+[View-Shell](https://github.com/ArkadiuszRaj/View-Shell/blob/main/docs/manifest-interfejsu.md), version 2.1), and works
+by a finger as well as by the mouse:
 
-- the **toolbar**, one line that never changes with the file: **File ▾** (**Open…**, **Save
-  PNG…**), the view as icons (**Fit** (F), **1:1** (1), zoom in (+), zoom out (−); the key
-  is in each tooltip), the name of the file (its full path in the tooltip) and, at the right
-  end, **⋯** with the light / dark theme and the language (English / Polski);
-- the **track row** under the toolbar, only while the track is shown (see **Track**);
-- the **rail** at the right edge: the tabs of the panels, **Header**, **Table** (with the
-  number of rows), **Plot**, **Files** (with the file shown, e.g. 2/5), then **Scale**,
-  **Profile** and **Track**. One panel at a time; a click on the tab of the panel open
-  closes it. The panel chosen and the widths are kept in the browser;
-- the **status bar**: the image HDU shown (a click: another image of the file, when it has
+- the **menu bar**: **File** (Open, previous / next file, Save PNG, Export ▸ the header or the
+  table as CSV), **View** (whole image, 1:1, zoom, Plane ▸, invert, the direction of the rows,
+  Panels ▸, Theme ▸, Language ▸, full screen), **Analysis** (Profile, draw / remove the line,
+  Track and its background, the plots in a window, comparing the files), **Help** (the
+  manual, the keys, about); every command is there with its key, a greyed one with its reason;
+  the name of the file on the right (its full path in the tooltip); folded into ☰ on a narrow
+  window;
+- the **toolbar**, the same icons whatever the file: open, save PNG · whole image (F), 1:1
+  (1), zoom in (+), zoom out (−) · Profile (P), Track (T); the name and key in each tooltip,
+  shown also to a finger held on the icon;
+- the **row of the planes** of a cube under it, and the **track row** while the track is shown;
+- the **rail** at the right edge: **Header**, **Table** (with the number of rows), **Plot**,
+  **Files** (with the number of files), **Scale**, **Profile**, **Track**, **Help**. One panel
+  at a time; a click on the tab of the panel open closes it; on a narrow window (an upright
+  tablet) the panel lies over the image. The panel chosen and the widths are kept in the
+  browser;
+- the **status bar**: the image **HDU** shown (a click: another image of the file, when it has
   several), the size and type of the image (or of the track), the range, the pixel under
-  the cursor and the zoom.
+  the cursor (or touched) and the zoom.
 
-- wheel: zoom at the cursor; a drag with the right button: pan; double click or **Fit**:
+The shared code of the window (`src/view-shell/shell/`) and of the update
+(`src/view-shell/upgrade/`) is the git submodule `src/view-shell` (the View-Shell repository)
+and is not changed here: fixes and additions go to View-Shell, then the submodule is moved
+(`git -C src/view-shell pull && git add src/view-shell`; its `*.test.ts` run with `npm test`);
+after a clone `git submodule update --init` (make does it). The interface manifest is there
+too, `src/view-shell/docs/manifest-interfejsu.md`.
+
+- wheel: zoom at the cursor; a drag (the right button, or the left one): pan; two fingers:
+  pinch to zoom and pan, one finger: pan, a double tap: whole image; double click or **Fit**:
   whole image; **1:1**: a pixel of the image per pixel of the screen. Zoomed in, the
   pixels are drawn as squares (no smoothing). The rows are shown as stored, the first
   row of the file at the top; **first row at the bottom** in **Scale** (V) turns them
@@ -82,8 +99,8 @@ The window has the same zones as the other viewers of the family:
   as handles to drag, the range as numbers, and min, max, mean and standard deviation.
   For a cube the range is that of the plane shown, or of the whole cube (a checkbox), so
   that the planes play without flicker.
-- a cube (NAXIS = 3): the bar at the bottom of the image plays its planes (2–25 per
-  second) and steps through them (← →, Home, End, space).
+- a cube (NAXIS = 3): the row of the planes under the toolbar plays its planes (2–25 per
+  second) and steps through them (← →, Home, End, space; **View › Plane**).
 - **Header**: the keywords of the HDU, with a filter (key, value or comment), the HDU
   chosen from a list when the file has several; **csv** saves the keywords listed
   (keyword, value, comment).
@@ -136,7 +153,7 @@ The window has the same zones as the other viewers of the family:
   sensor and the part of it covered): the pass reconstructed from a cube of ROIs: every plane laid at its place
   on the sensor, on one image (the part of the sensor the ROIs cover, the brightest where
   they overlap, transparent where none is), scaled like a plane. The ROI of the plane
-  shown is framed; **up to the plane** (in the bar of the planes and in the panel) shows only the planes
+  shown is framed; **up to the plane** (in the row of the planes and in the panel) shows only the planes
   up to it, so that played the track builds up; a click on the track shows the plane of
   the ROI there; the status bar gives the sensor pixel. While the track is shown, a row
   under the toolbar holds its options: a **background** (one of the files opened, or a
@@ -150,11 +167,11 @@ The window has the same zones as the other viewers of the family:
   stored turned over (the firmware) or not (TL) is found from where their light is.
 - **Files**: the files of the command line or dropped onto the page (PageUp / PageDown
   switch between them).
-- **File ▾ → Save PNG…**: the plane (or the track) as shown, 8-bit, with the stretch and
-  colour map.
+- **File › Save PNG…** (Ctrl+S): the plane (or the track) as shown, 8-bit, with the stretch
+  and colour map.
 - the panels on the right are resized by dragging their left edge (a double click on it:
-  the default width); **⋯** switches between the dark and the light theme (the system's at
-  first) and between English and Polish (the browser's language at first: Polish when it is
+  the default width); **View › Theme** switches between the dark and the light theme (the
+  system's at first) and **View › Language** between English and Polish (the browser's language at first: Polish when it is
   Polish, else English). The panel, widths, theme, language and orientation are kept in the
   browser. The keywords of the header, the names of the columns, the values and the messages
   of the FITS reader stay as they are.
