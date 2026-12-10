@@ -49,7 +49,17 @@ stops 15 s after its last window is closed.
 ## Using it
 
 The manual, with pictures, is in the application in the language of the page: the **Help**
-tab, F1, or docs/manual.md (po polsku).
+tab, F1, or docs/manual.md (po polsku). Its
+recipes (recepty) go step by step
+through common tasks: the focus of a star, choosing the scale, hot pixels, the pass of an
+object, the header, plots and CSV; troubleshooting
+(gdy coś nie działa) helps when a file does not
+open or the image is black.
+
+The manual as a PDF to read and print (a cover, the contents with page numbers, numbered
+figures), with every release: [FITS-View-manual.pdf](https://github.com/ArkadiuszRaj/FITS-View-release/releases/latest/download/FITS-View-manual.pdf),
+[FITS-View-podrecznik.pdf](https://github.com/ArkadiuszRaj/FITS-View-release/releases/latest/download/FITS-View-podrecznik.pdf) (po polsku). `make manual` makes both in
+`artefacts/`.
 
 The window has the same zones as the other programs of the family (the interface manifest of
 [View-Shell](https://github.com/ArkadiuszRaj/View-Shell/blob/main/docs/manifest-interfejsu.md), version 2.1), and works
@@ -186,5 +196,7 @@ than 3 dimensions: their headers are still listed.
 
 ## Licence
 
-Copyright © 2026 Arkadiusz Raj (hijax_pl). MIT (`LICENSE`).
+Copyright © 2024–2026 Arkadiusz Raj. Freeware: free to use, also commercially, and to pass on
+unmodified; no warranty. The full text: [LICENSE](LICENSE); the components of other authors in
+a package and their licences: its THIRD-PARTY-NOTICES.
 
