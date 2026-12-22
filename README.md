@@ -22,7 +22,7 @@ included):
 | Windows, portable | `fits-viewer-<version>-win64.zip` | unzip anywhere, run `fits-viewer.exe` |
 | Debian, Ubuntu | `fits-viewer_<version>_amd64.deb` | `sudo apt install ./fits-viewer_<version>_amd64.deb`; the menu entry, `fits-viewer` on the command line |
 | any Linux | `fits-viewer-<version>-x86_64.AppImage` | `chmod +x` and run it |
-| macOS (Apple silicon) | `fits-viewer-<version>-macos-arm64.tar.gz` | `tar xzf …`, then `./install.sh` in its folder (`--user`: without the password) |
+| macOS (Apple silicon) | `fits-viewer-<version>-macos-arm64.zip` | FITS View.app: drag it into Applications; not signed by Apple, so the first time System Settings › Privacy & Security › Open Anyway. For the Terminal: `…-macos-arm64.tar.gz` with `./install.sh` |
 
 The SHA-256 of every file is in the notes of the release. [Start View](https://github.com/ArkadiuszRaj/View-Launcher-release),
 the start page of the viewers, installs it from its tile as well.
